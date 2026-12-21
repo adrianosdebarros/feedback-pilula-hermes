@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback · Pílula Hermes Agent</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0B1A; --card:#14142B; --line:#2A2A4A; --txt:#ECECF8; --muted:#9A9AC0;
+    --modelo:#FF6A3D; --agente:#2F2FE6; --agente2:#7676FF; --tool:#CACAE8; --canal:#2FC48A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1d1d55 0%,transparent 60%),var(--bg);
+       color:var(--txt);font:400 17px/1.55 "IBM Plex Sans",system-ui,sans-serif;min-height:100vh}
+  .wrap{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+  .eyebrow{font:500 13px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;align-items:center}
+  .eyebrow i{width:10px;height:10px;background:var(--agente2);display:inline-block}
+  h1{font:700 clamp(40px,8vw,72px)/1 "Oswald",sans-serif;margin:14px 0 10px;letter-spacing:.01em}
+  h1 span{color:var(--modelo)}
+  .lead{color:var(--muted);margin:0 0 32px;font-size:18px}
+  .terminal{background:#07070f;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 28px;
+            font:500 14px/1.6 "IBM Plex Mono",monospace;color:var(--tool)}
+  .terminal b{color:var(--canal);font-weight:500}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+  .q{font:500 13px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--agente2);margin-bottom:6px}
+  label.title{display:block;font-weight:600;font-size:19px;margin-bottom:14px}
+  .scale{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+  .scale input{display:none}
+  .scale label{display:flex;align-items:center;justify-content:center;height:44px;border:1px solid var(--line);border-radius:10px;
+               cursor:pointer;font:500 15px "IBM Plex Mono",monospace;transition:.15s}
+  .scale label:hover{border-color:var(--agente2)}
+  .scale input:checked+label{background:var(--modelo);border-color:var(--modelo);color:#0B0B1A}
+  .ends{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips input{display:none}
+  .chips label{padding:9px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px;transition:.15s}
+  .chips input:checked+label{background:var(--agente);border-color:var(--agente2)}
+  textarea,input[type=text]{width:100%;background:#0d0d20;border:1px solid var(--line);border-radius:10px;color:var(--txt);
+               font:400 16px "IBM Plex Sans",sans-serif;padding:12px 14px;resize:vertical}
+  textarea:focus,input[type=text]:focus{outline:none;border-color:var(--agente2)}
+  textarea{min-height:96px}
+  .hint{color:var(--muted);font-size:13px;margin-top:6px}
+  button{width:100%;margin-top:8px;padding:16px;border:0;border-radius:12px;background:var(--modelo);color:#0B0B1A;
+         font:700 20px "Oswald",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.15s}
+  button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  button:disabled{opacity:.6;cursor:wait}
+  .done{display:none;text-align:center;padding:40px 10px}
+  .done h2{font:700 48px "Oswald",sans-serif;margin:0 0 8px;color:var(--canal)}
+  footer{margin-top:28px;color:var(--muted);font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+  @media(max-width:520px){.scale{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow"><i></i>Pílula · Hologram Tecnologia</div>
+  <h1>Hermes Agent<span>.</span><br>Seu feedback.</h1>
+  <p class="lead">Leva 1 minuto. É anônimo — nome só se você quiser. A gente usa isso pra melhorar as próximas pílulas.</p>
+
+  <div class="terminal">
+    <div>$ hermes feedback --pilula</div>
+    <div><b>✓</b> conectando ao seu cérebro... ok</div>
+    <div><b>✓</b> aguardando sua opinião sincera<span id="cur">_</span></div>
+  </div>
+
+  <form id="f" action="https://formspree.io/f/xaejpkyk" method="POST">
+    <input type="hidden" name="_subject" value="Feedback · Pílula Hermes Agent">
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+    <div class="card">
+      <div class="q">01 / Nota</div>
+      <label class="title">De 0 a 10, quanto a pílula valeu seu tempo?</label>
+      <div class="scale" id="scale"></div>
+      <div class="ends"><span>perdi meu tempo</span><span>quero mais</span></div>
+    </div>
+
+    <div class="card">
+      <div class="q">02 / Destaque</div>
+      <label class="title">O que mais chamou sua atenção?</label>
+      <div class="chips">
+        <input type="checkbox" id="c1" name="destaque" value="Memória no Obsidian"><label for="c1">Memória no Obsidian</label>
+        <input type="checkbox" id="c2" name="destaque" value="Integrações (Calendar, ClickUp, Slack...)"><label for="c2">Integrações</label>
+        <input type="checkbox" id="c3" name="destaque" value="Rotinas automáticas"><label for="c3">Rotinas automáticas</label>
+        <input type="checkbox" id="c4" name="destaque" value="Executar tarefas de verdade"><label for="c4">Executar tarefas de verdade</label>
+        <input type="checkbox" id="c5" name="destaque" value="Coordenar outras IAs"><label for="c5">Coordenar outras IAs</label>
+        <input type="checkbox" id="c6" name="destaque" value="A demo ao vivo"><label for="c6">A demo ao vivo</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q">03 / Uso</div>
+      <label class="title">Você usaria um agente assim no seu dia a dia?</label>
+      <div class="chips">
+        <input type="radio" id="u1" name="usaria" value="Sim, amanhã mesmo" required><label for="u1">Sim, amanhã mesmo</label>
+        <input type="radio" id="u2" name="usaria" value="Talvez, com ajuda pra configurar"><label for="u2">Talvez, com ajuda pra configurar</label>
+        <input type="radio" id="u3" name="usaria" value="Ainda não vejo uso"><label for="u3">Ainda não vejo uso</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q">04 / Melhorar</div>
+      <label class="title" for="faltou">O que faltou ou poderia ser melhor?</label>
+      <textarea id="faltou" name="faltou" placeholder="Seja franco. O Hermes aguenta."></textarea>
+    </div>
+
+    <div class="card">
+      <div class="q">05 / Ideia</div>
+      <label class="title" for="tarefa">Que tarefa sua você entregaria pra um agente?</label>
+      <textarea id="tarefa" name="tarefa" placeholder="Ex.: resumir reuniões, conciliar planilhas, cobrar pendências..."></textarea>
+    </div>
+
+    <div class="card">
+      <div class="q">06 / Opcional</div>
+      <label class="title" for="nome">Seu nome</label>
+      <input type="text" id="nome" name="nome" placeholder="Deixe em branco pra ficar anônimo">
+      <div class="hint">Só se quiser que a gente te procure pra conversar.</div>
+    </div>
+
+    <button type="submit" id="btn">Enviar feedback →</button>
+  </form>
+
+  <div class="done" id="done">
+    <h2>Valeu! ✓</h2>
+    <p>Feedback recebido. O Hermes já está anotando.</p>
+  </div>
+
+  <footer>— Hermes · Hologram · 2026</footer>
+</div>
+<script>
+  const s=document.getElementById('scale');
+  for(let i=0;i<=10;i++){s.insertAdjacentHTML('beforeend',
+    `<input type="radio" id="n${i}" name="nota" value="${i}" ${i===0?'required':''}><label for="n${i}">${i}</label>`);}
+  setInterval(()=>{const c=document.getElementById('cur');c.style.opacity=c.style.opacity==='0'?'1':'0'},500);
+  const f=document.getElementById('f'),btn=document.getElementById('btn');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();btn.disabled=true;btn.textContent='Enviando...';
+    try{
+      const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+      if(!r.ok)throw 0;
+      f.style.display='none';document.getElementById('done').style.display='block';window.scrollTo(0,0);
+    }catch{btn.disabled=false;btn.textContent='Erro — tentar de novo';}
+  });
+</script>
+</body>
+</html>
