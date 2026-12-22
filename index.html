@@ -65,8 +65,8 @@
     <div><b>✓</b> aguardando sua opinião sincera<span id="cur">_</span></div>
   </div>
 
-  <form id="f" action="https://formspree.io/f/xaejpkyk" method="POST">
-    <input type="hidden" name="_subject" value="Feedback · Pílula Hermes Agent">
+  <form id="f" action="APPS_SCRIPT_URL" method="POST">
+    <input type="hidden" name="formulario" value="pilula-hermes">
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 
     <div class="card">
@@ -137,8 +137,8 @@
   f.addEventListener('submit',async e=>{
     e.preventDefault();btn.disabled=true;btn.textContent='Enviando...';
     try{
-      const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-      if(!r.ok)throw 0;
+      const r=await fetch(f.action,{method:'POST',body:new URLSearchParams(new FormData(f))});
+      if(!r.ok||!(await r.json()).ok)throw 0;
       f.style.display='none';document.getElementById('done').style.display='block';window.scrollTo(0,0);
     }catch{btn.disabled=false;btn.textContent='Erro — tentar de novo';}
   });
